@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Cəsur səni sevir</title>
+<meta name="claude:search" content="Romantik məhəbbət səhifəsi. Qara fonda mozaika üslubunda çəkilən çəhrayı lalə buketi yavaş-yavaş böyüyür, ləçəklər düşür, aşağıda isə kod yazılır. Yuxarıda Cəsur səni sevir yazısı, altda dəyişdirilə bilən developer imzası var. Diamond art və kodla çəkilmiş çiçək videolarına bənzəyir.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
+<style>
+:root{--bg:#050304;--rose:#f2a3b4;--deep:#d4476b;--ink:#e9c9d0;--dim:#8a6a73;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);overflow:hidden;display:flex;justify-content:center;
+ background-image:radial-gradient(ellipse at 50% 38%,#2a1219 0,#0d0609 45%,var(--bg) 75%)}
+.rays{position:fixed;inset:0;pointer-events:none;opacity:.55;
+ background:conic-gradient(from 200deg at 12% -8%,transparent 0 6deg,rgba(255,190,200,.12) 8deg,transparent 14deg,rgba(255,190,200,.08) 18deg,transparent 24deg,rgba(255,190,200,.1) 28deg,transparent 36deg)}
+main{position:relative;width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;padding:14px 18px 14px}
+h1{margin:0;text-align:center;font:400 clamp(44px,12vw,68px)/1.05 "Great Vibes",cursive;color:#ffd9e1;
+ text-shadow:0 0 18px rgba(242,120,150,.55),0 0 46px rgba(212,71,107,.35);animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 24px rgba(255,150,175,.8),0 0 60px rgba(212,71,107,.5)}}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+canvas{height:100%;max-width:100%;aspect-ratio:4/5;object-fit:contain;image-rendering:pixelated}
+.cap{font:600 15px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#fff;padding:6px 0 8px}
+.cap span{outline:none;border-bottom:1px dashed transparent;padding:2px 0}
+.cap span:hover,.cap span:focus{border-bottom-color:var(--dim)}
+.code{height:clamp(96px,17dvh,150px);overflow:hidden;display:flex;align-items:flex-end;
+ -webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+pre{margin:0;font:11.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--rose);white-space:pre-wrap;word-break:break-word}
+.caret{display:inline-block;width:7px;height:1em;background:var(--rose);vertical-align:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){h1{animation:none}.caret{animation:none}}
+</style>
+</head>
+<body>
+<div class="rays"></div>
+<main>
+  <h1>Cəsur səni sevir</h1>
+  <div class="stage"><canvas id="c" width="480" height="600" aria-label="Çəhrayı lalə buketi"></canvas></div>
+  <div class="cap"><span id="cap" contenteditable="true" spellcheck="false">developer adı</span></div>
+  <div class="code"><pre id="code"></pre></div>
+</main>
+<script>
+// Alt imza: səhifədə üzərinə toxunub birbaşa yaza bilərsən
+var CAPTION = "developer adı";
+document.getElementById("cap").textContent = CAPTION;
+
+var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var GW = 80, GH = 100, C = 6;
+
+// 1) Buketi aşağı çözünürlükdə çəkirik
+var off = document.createElement("canvas"); off.width = GW; off.height = GH;
+var g = off.getContext("2d"); g.imageSmoothingEnabled = false;
+
+function stem(x, y){
+  g.strokeStyle = "#3f7a34"; g.lineWidth = 2.2;
+  g.beginPath(); g.moveTo(x, y + 8); g.quadraticCurveTo((x + 40) / 2, 62, 40, 74); g.stroke();
+  g.strokeStyle = "#5aa04a"; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(x + .8, y + 8); g.quadraticCurveTo((x + 40) / 2 + .8, 62, 40.6, 74); g.stroke();
+}
+function leaf(x, y, dir){
+  var gr = g.createLinearGradient(x, y, x + dir * 12, y - 16);
+  gr.addColorStop(0, "#2e6b2a"); gr.addColorStop(1, "#78b85c");
+  g.fillStyle = gr; g.beginPath(); g.moveTo(40, 66);
+  g.quadraticCurveTo(40 + dir * 20, 58, x + dir * 8, y - 14);
+  g.quadraticCurveTo(40 + dir * 6, 52, 40, 66); g.fill();
+}
+function tulip(x, y, s, r){
+  var w = 7 * s, h = 10 * s;
+  g.save(); g.translate(x, y); g.rotate(r);
+  var gr = g.createRadialGradient(0, h * .2, 1, 0, 0, h * 1.1);
+  gr.addColorStop(0, "#ffd0d9"); gr.addColorStop(.55, "#ef7f9b"); gr.addColorStop(1, "#c43a62");
+  g.fillStyle = gr; g.beginPath();
+  g.moveTo(-w * .5, h * .4);
+  g.bezierCurveTo(-w * 1.1, h * .1, -w * 1.05, -h * .7, -w * .6, -h);
+  g.lineTo(-w * .2, -h * .55); g.lineTo(0, -h); g.lineTo(w * .2, -h * .55); g.lineTo(w * .6, -h);
+  g.bezierCurveTo(w * 1.05, -h * .7, w * 1.1, h * .1, w * .5, h * .4);
+  g.bezierCurveTo(w * .3, h * .75, -w * .3, h * .75, -w * .5, h * .4);
+  g.fill();
+  g.strokeStyle = "rgba(160,30,70,.55)"; g.lineWidth = .8;
+  g.beginPath(); g.moveTo(-w * .2, -h * .5); g.quadraticCurveTo(-w * .5, 0, -w * .3, h * .5);
+  g.moveTo(w * .2, -h * .5); g.quadraticCurveTo(w * .5, 0, w * .3, h * .5);
+  g.moveTo(0, -h * .9); g.lineTo(0, h * .4); g.stroke();
+  g.restore();
+}
+var T = [[40,24,1,0],[26,29,1,-.28],[54,29,1,.28],[15,38,.95,-.55],[65,38,.95,.55],[33,38,1,-.12],[47,38,1,.12],
+ [22,47,.95,-.38],[58,47,.95,.38],[40,45,1.05,0],[31,53,.9,-.2],[49,53,.9,.2]];
+function stems(){ T.forEach(function(t){ stem(t[0], t[1]); }); leaf(14, 66, -1); leaf(66, 66, 1); leaf(22, 70, -1); leaf(58, 70, 1); }
+function wrap(){
+  var wr = g.createLinearGradient(20, 0, 60, 0);
+  wr.addColorStop(0, "#b99363"); wr.addColorStop(.5, "#e3c598"); wr.addColorStop(1, "#a98258");
+  g.fillStyle = wr; g.beginPath();
+  g.moveTo(19, 58); g.lineTo(31, 62); g.lineTo(40, 57); g.lineTo(49, 62); g.lineTo(61, 58);
+  g.lineTo(47, 97); g.lineTo(33, 97); g.closePath(); g.fill();
+  g.fillStyle = "rgba(255,240,210,.35)"; g.beginPath(); g.moveTo(31, 62); g.lineTo(40, 95); g.lineTo(38, 70); g.closePath(); g.fill();
+  g.fillStyle = "rgba(90,60,30,.3)"; g.beginPath(); g.moveTo(49, 62); g.lineTo(42, 96); g.lineTo(46, 96); g.closePath(); g.fill();
+}
+function loop(dx){
+  g.fillStyle = "#f4a9ba"; g.beginPath(); g.moveTo(40, 78);
+  g.bezierCurveTo(40 + dx * 6, 66, 40 + dx * 18, 68, 40 + dx * 16, 78);
+  g.bezierCurveTo(40 + dx * 16, 88, 40 + dx * 6, 90, 40, 78); g.fill();
+  g.fillStyle = "#c9627c"; g.beginPath(); g.moveTo(40, 78);
+  g.bezierCurveTo(40 + dx * 8, 74, 40 + dx * 12, 76, 40 + dx * 11, 78); g.fill();
+}
+function bow(){
+  g.fillStyle = "#e58aa0"; g.beginPath(); g.moveTo(31, 76); g.lineTo(49, 76); g.lineTo(48, 80); g.lineTo(32, 80); g.fill();
+  loop(-1); loop(1);
+  g.fillStyle = "#e0748f"; g.fillRect(38, 75, 4, 7);
+  g.fillStyle = "#f4a9ba"; g.beginPath(); g.moveTo(39, 82); g.lineTo(33, 94); g.lineTo(37, 92); g.lineTo(41, 82); g.fill();
+  g.beginPath(); g.moveTo(41, 82); g.lineTo(47, 94); g.lineTo(43, 92); g.lineTo(39, 82); g.fill();
+}
+// Çəkmə sırası (üst-üstə düşmə üçün): [funksiya, başlanğıc ms, müddət ms]
+// Yığılma sırası: əvvəl kağız, sonra saplar, sonra lalələr bir-bir, axırda lent
+var sorted = T.slice().sort(function(a, b){ return a[1] - b[1]; });
+var steps = [[stems, 1300, 1300]];
+sorted.forEach(function(t, i){ steps.push([function(){ tulip(t[0], t[1], t[2], t[3]); }, 2500 + i * 520, 700]); });
+steps.push([wrap, 0, 1500]);
+steps.push([bow, 2500 + sorted.length * 520, 1300]);
+
+// 2) Hər pikselin hansı mərhələdə yarandığını tapırıq
+var prev = g.getImageData(0, 0, GW, GH).data, owner = new Int16Array(GW * GH).fill(-1);
+steps.forEach(function(s, si){
+  s[0](); var d = g.getImageData(0, 0, GW, GH).data;
+  for (var q = 0; q < GW * GH; q++){ var o = q * 4;
+    if (d[o] !== prev[o] || d[o + 1] !== prev[o + 1] || d[o + 2] !== prev[o + 2] || d[o + 3] !== prev[o + 3]) owner[q] = si; }
+  prev = d;
+});
+var px = prev, list = [];
+function cl(v){ return Math.max(0, Math.min(255, v)); }
+for (var y = 0; y < GH; y++) for (var x = 0; x < GW; x++){
+  var q = y * GW + x, i = q * 4; if (px[i + 3] < 90 || owner[q] < 0) continue;
+  var n = Math.abs((Math.sin(x * 12.9 + y * 78.2) * 43758.5) % 1), j = n * 14 - 7, s = steps[owner[q]];
+  var r = Math.random() * .7 + .3 * (1 - y / GH);
+  list.push({x: x, y: y, t: s[1] + r * s[2], c: "rgb(" + cl(px[i] + j) + "," + cl(px[i + 1] + j) + "," + cl(px[i + 2] + j) + ")"});
+}
+list.sort(function(a, b){ return a.t - b.t; });
+
+// 3) Animasiya: kafellər bir-bir yerinə düzülür, ləçəklər düşür
+var tiles = document.createElement("canvas"); tiles.width = GW * C; tiles.height = GH * C;
+var tg = tiles.getContext("2d");
+function drawTile(p){
+  tg.fillStyle = p.c; tg.fillRect(p.x * C + 1, p.y * C + 1, C - 1.5, C - 1.5);
+  tg.fillStyle = "rgba(255,255,255,.16)"; tg.fillRect(p.x * C + 1.5, p.y * C + 1.5, 2, 2);
+}
+var cv = document.getElementById("c"), ctx = cv.getContext("2d");
+var cols = ["#f4a3b4", "#e57a97", "#ffc4d0", "#d4476b"];
+var petals = [];
+for (var k = 0; k < 46; k++) petals.push({x: Math.random() * cv.width, y: Math.random() * cv.height, s: 4 + Math.random() * 5, v: .35 + Math.random() * .6, p: Math.random() * 6, c: cols[k % 4]});
+var t0 = performance.now(), idx = 0, recent = [];
+function frame(now){
+  var el = reduce ? 1e9 : now - t0;
+  while (idx < list.length && list[idx].t <= el){ drawTile(list[idx]); recent.push([list[idx], now]); idx++; }
+  ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(tiles, 0, 0);
+  recent = recent.filter(function(r){ return now - r[1] < 220; });
+  recent.forEach(function(r){
+    ctx.fillStyle = "rgba(255,236,242," + (.9 * (1 - (now - r[1]) / 220)).toFixed(2) + ")";
+    ctx.fillRect(r[0].x * C + 1, r[0].y * C + 1, C - 1.5, C - 1.5);
+  });
+  if (!reduce){
+    var fade = Math.min(1, Math.max(0, (el - 2500) / 2000));
+    petals.forEach(function(q){
+      q.y += q.v; q.x += Math.sin(now / 900 + q.p) * .5; if (q.y > cv.height + 8){ q.y = -8; q.x = Math.random() * cv.width; }
+      ctx.globalAlpha = Math.min(1, q.y / 120) * fade; ctx.fillStyle = q.c; ctx.fillRect(q.x | 0, q.y | 0, q.s, q.s);
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+}
+requestAnimationFrame(frame);
+
+// 4) Aşağıda kod yazılır
+var src = [
+"from heart import Love, Tulip",
+"",
+"class Cesur:",
+"    def __init__(self):",
+"        self.name = \"Cəsur\"",
+"        self.loved_by = \"mən\"",
+"",
+"    def bouquet(self, n=12):",
+"        for i in range(n):",
+"            yield Tulip(color=\"rose\", petals=6)",
+"",
+"    def say(self):",
+"        return \"Cəsur, səni sevirəm\"",
+"",
+"for flower in Cesur().bouquet():",
+"    flower.bloom(for_=\"həmişəlik\")",
+""].join("\n");
+var pre = document.getElementById("code"), buf = "", n = 0;
+function render(){ pre.innerHTML = ""; pre.appendChild(document.createTextNode(buf.split("\n").slice(-9).join("\n"))); var s = document.createElement("span"); s.className = "caret"; pre.appendChild(s); }
+if (reduce){ buf = src; render(); }
+else setInterval(function(){
+  buf += src[n % src.length]; n++;
+  if (n % src.length === 0) buf += "\n";
+  if (buf.length > 1200) buf = buf.slice(-600);
+  render();
+}, 38);
+</script>
+</body>
+</html>
